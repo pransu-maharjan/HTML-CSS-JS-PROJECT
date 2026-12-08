@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BOOK heaven | Your Personal Library</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="app">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                <div class="logo-icon">📚</div>
+                <div>
+                    <h2>BOOK heaven</h2>
+                    <span>Your reading space</span>
+                </div>
+            </div>
+
+            <div class="menu-label">MENU</div>
+
+            <nav class="navigation">
+                <button class="nav-link active" data-page="dashboard">⌂ <span>Dashboard</span></button>
+                <button class="nav-link" data-page="books">▤ <span>My Bookshelf</span></button>
+                <button class="nav-link" data-page="reading">◷ <span>Currently Reading</span></button>
+                <button class="nav-link" data-page="wishlist">♡ <span>Wishlist</span></button>
+                <button class="nav-link" data-page="completed">✓ <span>Completed</span></button>
+                <button class="nav-link" data-page="reviews">✎ <span>My Reviews</span></button>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="quote-card">
+                    <span>✦ A LITTLE REMINDER</span>
+                    <p>"A reader lives a thousand lives before he dies."</p>
+                    <small>— George R. R. Martin</small>
+                </div>
+
+                <p class="sidebar-footer">Made for book lovers ♡</p>
+            </div>
+
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <header class="topbar">
+
+                <div>
+                    <p class="top-date" id="todayDate"></p>
+                    <h2 id="pageHeading">Your Reading Dashboard</h2>
+                </div>
+
+                <div class="top-actions">
+
+                    <div class="search-box">
+                        <span>⌕</span>
+                        <input type="text" id="searchInput" placeholder="Search your books...">
+                    </div>
+
+                    <button class="add-button" id="addBookBtn">＋ Add Book</button>
+
+                </div>
+
+            </header>
+
+            <!-- DASHBOARD -->
+            <section class="page active" id="dashboard">
+
+                <div class="hero">
+
+                    <div class="hero-content">
+
+                        <span class="hero-tag">✦ YOUR PERSONAL READING SPACE</span>
+
+                        <h1>Every book is a<br><em>new adventure.</em></h1>
+
+                        <p>
+                            Keep your favourite stories close, track your journey,
+                            and discover the joy of reading every day.
+                        </p>
+
+                        <button class="hero-button" id="heroAddBtn">
+                            ＋ Add a New Book
+                        </button>
+
+                    </div>
+
+                    <div class="hero-art">
+                        <div class="hero-circle"></div>
+                        <div class="hero-books">📚</div>
+                        <div class="floating-star star-one">✦</div>
+                        <div class="floating-star star-two">✧</div>
+                        <div class="floating-book">♡</div>
+                    </div>
+
+                </div>
+
+                <div class="section-heading">
+                    <div>
+                        <span class="eyebrow">YOUR COLLECTION</span>
+                        <h2>Your Reading Overview</h2>
+                    </div>
+                </div>
+
+                <!-- STATISTICS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Books</span>
+                            <div class="stat-icon purple">▤</div>
+                        </div>
+                        <h2 id="totalBooks">0</h2>
+                        <small>Books in your library</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Currently Reading</span>
+                            <div class="stat-icon orange">◷</div>
+                        </div>
+                        <h2 id="readingBooks">0</h2>
+                        <small>Stories in progress</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Completed</span>
+                            <div class="stat-icon green">✓</div>
+                        </div>
+                        <h2 id="completedBooks">0</h2>
+                        <small>Stories you finished</small>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Wishlist</span>
+                            <div class="stat-icon pink">♡</div>
+                        </div>
+                        <h2 id="wishlistBooks">0</h2>
+                        <small>Books to explore</small>
+                    </div>
+
+                </div>
+
+                <!-- GOALS -->
+                <div class="dashboard-grid">
+
+                    <div class="content-card goal-card">
+
+                        <div class="card-heading">
+                            <div>
+                                <span class="eyebrow">YOUR CHALLENGE</span>
+                                <h3>Yearly Reading Goal</h3>
+                            </div>
+                            <span class="goal-emoji">🎯</span>
+                        </div>
+
+                        <div class="goal-numbers">
+                            <h2>
+                                <span id="goalCompleted">0</span>
+                                <small>/ <span id="goalTarget">12</span> books</small>
+                            </h2>
+                            <span id="goalPercent">0%</span>
+                        </div>
+
+                        <div class="progress-track">
+                            <div class="progress-fill" id="goalBar"></div>
+                        </div>
+
+                        <div class="goal-edit">
+                            <label for="goalInput">Set your yearly goal:</label>
+                            <input type="number" id="goalInput" min="1" value="12">
+                            <button id="saveGoalBtn">Save Goal</button>
+                        </div>
+
+                    </div>
+
+                    <div class="content-card inspiration-card">
+
+                        <span class="eyebrow">DAILY INSPIRATION</span>
+
+                        <div class="inspiration-icon">✧</div>
+
+                        <h3>One more chapter,<br>one more adventure.</h3>
+
+                        <p>
+                            Make a little time for reading today.
+                            Your next favourite story is waiting for you.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- RECENT BOOKS -->
+                <div class="section-heading books-heading">
+                    <div>
+                        <span class="eyebrow">PICK UP WHERE YOU LEFT OFF</span>
+                        <h2>Recently Added Books</h2>
+                    </div>
+
+                    <button class="text-button" data-goto="books">View all →</button>
+                </div>
+
+                <div class="book-grid" id="recentBooks"></div>
+
+            </section>
+
+            <!-- BOOKSHELF -->
+            <section class="page" id="books">
+
+                <div class="page-intro">
+                    <span class="eyebrow">YOUR PERSONAL COLLECTION</span>
+                    <h1>My Bookshelf <span>📚</span></h1>
+                    <p>All your favourite stories, together in one place.</p>
+                </div>
+
+                <div class="filter-row">
+                    <button class="filter-btn active" data-filter="All">All Books</button>
+                    <button class="filter-btn" data-filter="Currently Reading">Reading</button>
+                    <button class="filter-btn" data-filter="Want to Read">Wishlist</button>
+                    <button class="filter-btn" data-filter="Completed">Completed</button>
+                </div>
+
+                <div class="book-grid" id="allBooks"></div>
+
+            </section>
+
+            <!-- CURRENTLY READING -->
+            <section class="page" id="reading">
+
+                <div class="page-intro">
+                    <span class="eyebrow">YOUR READING JOURNEY</span>
+                    <h1>Currently Reading <span>☕</span></h1>
+                    <p>Every page brings you closer to the ending.</p>
+                </div>
+
+                <div class="book-grid" id="readingList"></div>
+
+            </section>
+
+            <!-- WISHLIST -->
+            <section class="page" id="wishlist">
+
+                <div class="page-intro">
+                    <span class="eyebrow">YOUR NEXT ADVENTURE</span>
+                    <h1>Reading Wishlist <span>♡</span></h1>
+                    <p>All the wonderful books you hope to read someday.</p>
+                </div>
+
+                <div class="book-grid" id="wishlistList"></div>
+
+            </section>
+
+            <!-- COMPLETED -->
+            <section class="page" id="completed">
+
+                <div class="page-intro">
+                    <span class="eyebrow">YOUR ACHIEVEMENTS</span>
+                    <h1>Completed Books <span>🏆</span></h1>
+                    <p>Every finished book is another beautiful memory.</p>
+                </div>
+
+                <div class="book-grid" id="completedList"></div>
+
+            </section>
+
+            <!-- REVIEWS -->
+            <section class="page" id="reviews">
+
+                <div class="page-intro">
+                    <span class="eyebrow">YOUR THOUGHTS & MEMORIES</span>
+                    <h1>My Book Reviews <span>✍️</span></h1>
+                    <p>Your personal thoughts about the stories you've read.</p>
+                </div>
+
+                <div class="review-list" id="reviewList"></div>
+
+            </section>
+
+            <footer class="main-footer">
+                <p>BOOK heaven <span>♡</span> A little corner for big imaginations.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+    <!-- BOOK MODAL -->
+    <div class="modal-overlay" id="bookModal">
+
+        <div class="modal">
+
+            <button class="close-modal" id="closeModal">×</button>
+
+            <span class="eyebrow">GROW YOUR LIBRARY</span>
+
+            <h2 id="modalHeading">Add a New Book</h2>
+
+            <p class="modal-description">
+                Add the details of your next reading adventure.
+            </p>
+
+            <form id="bookForm">
+
+                <input type="hidden" id="bookId">
+
+                <div class="form-group">
+                    <label for="titleInput">Book Title *</label>
+                    <input type="text" id="titleInput" placeholder="e.g. The Alchemist" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="authorInput">Author *</label>
+                    <input type="text" id="authorInput" placeholder="e.g. Paulo Coelho" required>
+                </div>
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label for="pagesInput">Total Pages</label>
+                        <input type="number" id="pagesInput" min="1" placeholder="200">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="currentPageInput">Pages Read</label>
+                        <input type="number" id="currentPageInput" min="0" placeholder="0">
+                    </div>
+
+                </div>
+
+                <div class="form-group">
+                    <label for="statusInput">Reading Status</label>
+                    <select id="statusInput">
+                        <option value="Want to Read">Want to Read</option>
+                        <option value="Currently Reading">Currently Reading</option>
+                        <option value="Completed">Completed</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="coverInput">Book Cover Image URL (Optional)</label>
+                    <input type="url" id="coverInput" placeholder="https://example.com/book-cover.jpg">
+                    <small>Paste an image link, or leave it empty for a default cover.</small>
+                </div>
+
+                <div class="form-group">
+                    <label for="ratingInput">Your Rating</label>
+                    <select id="ratingInput">
+                        <option value="0">Not Rated</option>
+                        <option value="1">⭐ </option>
+                        <option value="2">⭐⭐ </option>
+                        <option value="3">⭐⭐⭐ </option>
+                        <option value="4">⭐⭐⭐⭐ </option>
+                        <option value="5">⭐⭐⭐⭐⭐ </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="reviewInput">Your Review</label>
+                    <textarea id="reviewInput" rows="3" placeholder="What did you think about this book?"></textarea>
+                </div>
+
+                <div class="modal-actions">
+                    <button type="button" class="cancel-button" id="cancelModal">Cancel</button>
+                    <button type="submit" class="save-button">Save Book</button>
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <div class="toast" id="toast"></div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
